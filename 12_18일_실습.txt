@@ -114,3 +114,7 @@ rm: cannot remove 'user': Permission denied
 user@webterm:/home$
 #
 user@webterm:/home$
+
+
+--------------------
+cp부터 보기
