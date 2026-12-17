@@ -86,3 +86,31 @@ user@webterm:~/documents$
 rm -i sample.txt
 rm: remove regular file 'sample.txt'? y
 user@webterm:~/documents$
+user@webterm:~$
+pwd
+/home/user
+user@webterm:~$
+cd /documents
+-bash: cd: /documents: No such file or directory
+user@webterm:~$
+cd ./documents
+user@webterm:~/documents$
+rm -f sample.txt
+user@webterm:~/documents$
+cd ..
+user@webterm:~$
+pwd
+/home/user
+user@webterm:~$
+rm -r documents
+user@webterm:~$
+cd ..
+user@webterm:/home$
+pwd
+/home
+user@webterm:/home$
+rm -rf user
+rm: cannot remove 'user': Permission denied
+user@webterm:/home$
+#
+user@webterm:/home$
