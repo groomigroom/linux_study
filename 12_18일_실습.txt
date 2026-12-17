@@ -40,3 +40,31 @@ user@webterm:~$
 ls documents/s*
 documents/sample.txt
 user@webterm:~$
+cd
+user@webterm:~$
+pwd
+/home/user
+user@webterm:~$
+cd ~rocky rocky
+-bash: cd: too many arguments
+user@webterm:~$
+cd ..
+user@webterm:/home$
+pwd
+/home
+user@webterm:/home$
+cd /user
+-bash: cd: /user: No such file or directory
+user@webterm:/home$
+cd user
+user@webterm:~$
+pwd
+/home/user
+user@webterm:~$
+cd ./documents
+user@webterm:~/documents$
+pwd
+/home/user/documents
+user@webterm:~/documents$
+^C
+user@webterm:~/documents$
