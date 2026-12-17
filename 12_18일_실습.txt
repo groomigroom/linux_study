@@ -68,3 +68,21 @@ pwd
 user@webterm:~/documents$
 ^C
 user@webterm:~/documents$
+user@webterm:~$
+pwd
+/home/user
+user@webterm:~$
+cd ./documents
+user@webterm:~/documents$
+rm readme.txt
+user@webterm:~/documents$
+rm -i sample.txt
+rm: remove regular file 'sample.txt'? 
+user@webterm:~/documents$
+rm -i sample txt
+rm: cannot remove 'sample': No such file or directory
+rm: cannot remove 'txt': No such file or directory
+user@webterm:~/documents$
+rm -i sample.txt
+rm: remove regular file 'sample.txt'? y
+user@webterm:~/documents$
