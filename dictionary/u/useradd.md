@@ -30,3 +30,9 @@ id devuser                             # UID, GID, 소속 그룹 확인
 • 사용 중인 배포판 (Ubuntu/Debian, Rocky/RHEL 등)
 • 계정 목적 (일반 로그인, sudo 권한 부여, 서비스/데몬 전용)
 • 필요한 그룹이나 홈 디렉터리 경로
+
+* 예시
+```
+user@webterm:~$
+sudo useradd -m -s /home/user groomi
+```
