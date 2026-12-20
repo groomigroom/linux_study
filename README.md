@@ -10,4 +10,4 @@
 ------------
 # 강좌
 * https://www.youtube.com/watch?v=xAWsrvEji_Q
-* 5분 10초까지 봄
+* 9ㅂ 27초까지 봄 -> useradd 나오는거부터 보기
