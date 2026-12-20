@@ -5,17 +5,19 @@
 [3] (https://wiki.kreonet.net/linux-guide/path-51119440.html), [4] (https://jacking75.github.io/OS_linux_path/)
 ```
 
-어떻게 동작하나요?
-
+# 어떻게 동작하나요?
+```
 • 왼쪽에서 오른쪽으로 검색: 여러 경로가 있으면 앞쪽 디렉터리부터 차례로 실행 파일을 찾고, 먼저 걸리는 걸 실행합니다.
-• 대표 경로: /bin, /usr/bin 같은 기본 명령어 경로와 /usr/local/bin, $HOME/.local/bin 같은 사용자·추가 도구 경로가 주로 들어갑니다. [1] (https://daleseo.com/path-variable/), [2] (https://jacking75.github.io/OS_linux_path/)
+• 대표 경로: /bin, /usr/bin 같은 기본 명령어 경로와 /usr/local/bin, $HOME/.local/bin 같은 사용자·추가 도구 경로가 주로 들어갑니다. 
+[1] (https://daleseo.com/path-variable/), [2] (https://jacking75.github.io/OS_linux_path/)
+```
 
-확인하기
+# 확인하기
 
-bash
+```bash
 echo $PATH        # 현재 경로 목록 확인
 which ls          # 실제로 어떤 실행 파일이 선택되는지 확인
-코드를 사용할 때는 주의가 필요합니다.
+```
 
 추가·수정하기
 
