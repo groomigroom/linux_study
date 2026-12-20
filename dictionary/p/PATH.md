@@ -1,4 +1,9 @@
-리눅스에서 PATH는 터미널에 명령어를 입력했을 때 실행 파일을 찾을 디렉터리 목록을 콜론(:)으로 이어 붙인 환경 변수예요. /usr/bin/ls처럼 전체 경로를 매번 적지 않고 ls만 쳐도 실행되는 이유가 바로 이 변수 덕분입니다. [1] (https://bloofer.net/53/), [2] (https://daleseo.com/path-variable/), [3] (https://wiki.kreonet.net/linux-guide/path-51119440.html), [4] (https://jacking75.github.io/OS_linux_path/)
+```
+리눅스에서 PATH는 터미널에 명령어를 입력했을 때 실행 파일을 찾을 디렉터리 목록을 콜론(:)으로 이어 붙인 환경 변수예요.
+/usr/bin/ls처럼 전체 경로를 매번 적지 않고 ls만 쳐도 실행되는 이유가 바로 이 변수 덕분입니다.
+[1] (https://bloofer.net/53/), [2] (https://daleseo.com/path-variable/),
+[3] (https://wiki.kreonet.net/linux-guide/path-51119440.html), [4] (https://jacking75.github.io/OS_linux_path/)
+```
 
 어떻게 동작하나요?
 
