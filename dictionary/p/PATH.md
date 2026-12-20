@@ -34,6 +34,9 @@ export PATH="$PATH:$HOME/my_tools/bin" # 뒤에 두면 기존 경로보다 늦�
 
 # 주의할 점
 
+```
 • export PATH=/새경로처럼 $PATH를 빼면 기존 경로가 통째로 덮어써져서 ls 같은 기본 명령어조차 안 될 수 있어요.
-• 출처가 불분명하거나 누구나 쓸 수 있는 폴더는 넣지 않는 편이 안전합니다. [1] (https://wikidocs.net/355832), [2] (https://wiki.kreonet.net/linux-guide/path-51119440.html), [3] (https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=occidere&logNo=220821140420)
-추가하려는 도구나 디렉터리 경로를 알려주시면, 기존 명령과의 충돌을 피하는 우선순위 배치와 셸 설정 파일 위치까지 맞춰서 정리해 드릴게요.
+• 출처가 불분명하거나 누구나 쓸 수 있는 폴더는 넣지 않는 편이 안전합니다.
+[1] (https://wikidocs.net/355832), [2] (https://wiki.kreonet.net/linux-guide/path-51119440.html),
+[3] (https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=occidere&logNo=220821140420)
+```
