@@ -9,8 +9,7 @@
 
 ------------
 # 강좌
-* https://www.youtube.com/watch?v=xAWsrvEji_Q
-* 19m 37s
+* https://www.youtube.com/watch?v=ERod52LW8NM&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=5
 
 # 설치
 * https://www.youtube.com/watch?v=MPD1_P1RAnY&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=3
