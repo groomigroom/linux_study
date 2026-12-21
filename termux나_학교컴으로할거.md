@@ -1,6 +1,3 @@
-# info
-* https://github.com/groomigroom/linux_study/blob/main/dictionary/i/info.md
-------
 # whatis
 * https://github.com/groomigroom/linux_study/blob/main/dictionary/w/whatis.md
 -----
