@@ -11,3 +11,7 @@
 # 강좌
 * https://www.youtube.com/watch?v=xAWsrvEji_Q
 * 11m 17s
+
+# 설치
+* https://www.youtube.com/watch?v=MPD1_P1RAnY&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=3
+* 12m 10s 좀 전
