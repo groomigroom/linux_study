@@ -1,0 +1,16 @@
+네, 바로 붙여넣을 수 있습니다. 다만 메모장이 Rocky Linux 안의 앱인지, 아니면 바깥쪽 호스트 PC(Windows/macOS)의 메모장인지에 따라 조건이 조금 다릅니다.
+
+1. Rocky Linux 내부 텍스트 편집기(메모장)로 붙일 때
+
+별도 설정 없이 바로 됩니다.
+• 터미널에서 텍스트 드래그 후 Ctrl + Shift + C (또는 우클릭 → 복사)
+• Rocky Linux 안의 텍스트 편집기(Text Editor 등)를 열고 Ctrl + V
+
+2. 바깥쪽 호스트 PC(Windows 등) 메모장으로 붙일 때
+
+VirtualBox 같은 가상머신을 쓰고 계신다면, 가상머신 안과 바깥 PC는 원래 클립보드가 분리되어 있어서 두 가지 설정이 필요합니다.
+1. 공유 클립보드 켜기: VirtualBox 상단 메뉴의 장치(Devices) → 공유 클립보드(Shared Clipboard) → 양방향(Bidirectional) 선택
+2. 게스트 확장(Guest Additions) 설치: 이 기능이 설치되어 있어야 공유 클립보드가 실제로 작동합니다. (설치 후 VM 재부팅 필요)
+설정이 되어 있다면 터미널에서 Ctrl + Shift + C로 복사한 뒤, Windows 메모장에서 평소처럼 Ctrl + V를 누르면 그대로 붙습니다.
+지금 사용 중인 환경에 맞춰 설정 방법을 안내해 드릴까요?
+Windows 등 바깥 PC의 메모장으로 옮기려는 경우 (Guest Additions 설치 안내)공유 클립보드 설정을 켰는데도 붙여넣기가 안 되는 경우
