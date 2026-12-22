@@ -106,4 +106,7 @@ $ cat /etc/profile
 
 $ cat /etc/bashrc
 # 이거도 출력값 분석해 보기
+
+$ ls -al
+# 했을 때 .bash로 시작하는 것들은 설정 파일들이다.
 ```
