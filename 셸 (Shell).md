@@ -53,3 +53,13 @@ SHELL=/bin/bash
 PATH=/home/youngjin/.local/bin:/home/youngjin/bin:/usr/local/bin
 HISTSIZE=1000
 ```
+* 셸 변수: 지역 변수, 현재 로그인 셸에서만 사용 가능한 변수
+```
+$ set
+BASH=/user/bin/bash
+HOME=/home/youngjin
+PPID=3302
+PS1='[\u@\h \W]W$ '
+SHELL=/bin/bash
+UID=1001
+```
