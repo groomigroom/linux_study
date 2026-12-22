@@ -69,3 +69,8 @@ PS1='[\u@\h \W]W$ '
 SHELL=/bin/bash
 UID=1001
 ```
+```
+$ PS1 = '[\u@\h \W]\$ '
+$ echo $PS1
+[\u@\h \W]\$ 
+```
