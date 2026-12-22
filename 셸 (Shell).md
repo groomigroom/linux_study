@@ -7,3 +7,20 @@
 | bash | 가장 널리 사용, 대부분의 편의 기능 제공 |
 | csh | 문법이 C언어와 유사, 편의 기능 X |
 | tcsh | csh에 편의 기능 추가 |
+
+------------
+
+# 셸 확인 및 변경
+* 로그인 셸 확인
+
+```
+$ cat /etc/shells
+/bin/sh
+/bin/bash
+
+$ echo $SHELL
+/bin/bash
+
+$ cat /etc/passwd
+youngjin:x:1001:1001::/home/youngjin:/bin/bash
+```
