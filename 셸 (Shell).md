@@ -35,3 +35,10 @@ $ su - youngjin
 계정을 바꿔가면서 root에서 일반으로
 셸 확인 3가지 해보기
 ```
+* 셸 변경
+```
+$ chsh youngjin -s /bin/ksh
+Changing shell for youngjin
+Password:
+Shell changed
+```
