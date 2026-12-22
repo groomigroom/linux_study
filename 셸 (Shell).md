@@ -42,3 +42,14 @@ Changing shell for youngjin
 Password:
 Shell changed
 ```
+-----------------
+# 환경 변수와 셸 변수
+* 환경 변수: 전역 변수, 모든 셸에서 사용 가능한 변수
+```
+$ env
+USER=youngjin
+HOME=/home/youngjin
+SHELL=/bin/bash
+PATH=/home/youngjin/.local/bin:/home/youngjin/bin:/usr/local/bin
+HISTSIZE=1000
+```
