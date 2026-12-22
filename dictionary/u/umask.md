@@ -13,6 +13,8 @@
 
 -------------
 
+# -S
+
 ```
 $ umask -S
 ```
@@ -24,7 +26,7 @@ Rocky Linux
 에서 umask -S는 새로 생성되는 파일이나 디렉터리에 실제로 부여될 기본 권한을 문자(Symbolic) 형태로 보여주는 명령어입니다. 
 [1] (https://b1jou39.tistory.com/118), [2] (https://jjeongil.tistory.com/1630)
 ```
-# 핵심 차이점
+## 핵심 차이점
 ```
 일반 umask와 -S 옵션의 출력 방식은 정반대 개념입니다. 
 [1] (https://jjeongil.tistory.com/1630)
@@ -32,10 +34,17 @@ Rocky Linux
 • umask -S (Symbolic 출력): 계산이 끝난 뒤 최종적으로 허용될 권한을 u(소유자), g(그룹), o(기타 사용자)와 rwx 기호로 직관적으로 보여줍니다. 
 [1] (https://b1jou39.tistory.com/118), [2] (https://jjeongil.tistory.com/1630), [3] (https://proengineer.tistory.com/241)
 ```
-# 계정별 출력 예시 (Rocky Linux 기본값)
+## 계정별 출력 예시 (Rocky Linux 기본값)
 
 ```
 계정 구분	umask (제거할 권한)	umask -S (부여될 권한)	새 디렉터리 권한	새 파일 권한 (실행 x 제외)
 root 계정	0022	u=rwx,g=rx,o=rx	755 (rwxr-xr-x)	644 (rw-r--r--)
 일반 사용자	0002	u=rwx,g=rwx,o=rx	775 (rwxrwxr-x)	664 (rw-rw-r--)
 ```
+--------------------
+--------------------
+--------------------
+# root 계정의 umask 값
+* root 계정의 umask 값은 0022이다.
+* 새 파일 생성 시, 허가권: 644(rw-r--r--)
+* 새 디렉토리 생성 시, 허가권: 755(rwxr-xr-x)
