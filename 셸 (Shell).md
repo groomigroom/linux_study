@@ -24,3 +24,8 @@ $ echo $SHELL
 $ cat /etc/passwd
 youngjin:x:1001:1001::/home/youngjin:/bin/bash
 ```
+
+* 실습에서 아래꺼도 해보기
+```
+$ usermod -s /bin/sh youngjin
+```
