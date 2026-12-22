@@ -51,16 +51,21 @@ root 계정	0022	u=rwx,g=rx,o=rx	755 (rwxr-xr-x)	644 (rw-r--r--)
 
 ```
 
-리눅스에서 umask가 0022일 때 새 파일은 644(rw-r--r--), 새 디렉터리는 755(rwxr-xr-x)가 되는 이유는 기본 최대 권한에서 umask에 지정된 권한 비트를 빼서(마스크 처리해서) 결정되기 때문입니다. [1] (https://wikidocs.net/337918), [2] (https://b1jou39.tistory.com/118)
+리눅스에서 umask가 0022일 때 새 파일은 644(rw-r--r--), 
+새 디렉터리는 755(rwxr-xr-x)가 되는 이유는 기본 최대 권한에서 
+umask에 지정된 권한 비트를 빼서(마스크 처리해서) 결정되기 때문입니다. 
+[1] (https://wikidocs.net/337918), [2] (https://b1jou39.tistory.com/118)
 
 1. 출발점이 되는 기본 최대 권한
 
 • 파일: 666 (rw-rw-rw-) — 보안상 기본적으로 실행(x) 권한을 주지 않습니다.
-• 디렉터리: 777 (rwxrwxrwx) — 경로 탐색을 위해 실행(x) 권한이 기본 포함됩니다. [1] (https://wikidocs.net/337918), [2] (https://b1jou39.tistory.com/118)
+• 디렉터리: 777 (rwxrwxrwx) — 경로 탐색을 위해 실행(x) 권한이 기본 포함됩니다. 
+[1] (https://wikidocs.net/337918), [2] (https://b1jou39.tistory.com/118)
 
 2. 0022가 의미하는 것
 
-앞의 0은 특수 권한(setuid/setgid/sticky) 자리이고, 뒤의 022가 소유자 / 그룹 / 기타 사용자에게서 끌 권한입니다. [1] (https://wikidocs.net/337918), [2] (https://proengineer.tistory.com/241)
+앞의 0은 특수 권한(setuid/setgid/sticky) 자리이고, 뒤의 022가 소유자 / 그룹 / 기타 
+사용자에게서 끌 권한입니다. [1] (https://wikidocs.net/337918), [2] (https://proengineer.tistory.com/241)
 • 소유자(u): 0 (제거 없음)
 • 그룹(g): 2 (-w-, 쓰기 권한 제거)
 • 기타(o): 2 (-w-, 쓰기 권한 제거) [1] (https://whitewing4139.tistory.com/73)
@@ -68,11 +73,16 @@ root 계정	0022	u=rwx,g=rx,o=rx	755 (rwxr-xr-x)	644 (rw-r--r--)
 3. 실제 계산 과정
 
 • 파일: 666 - 022 = 644 (rw-r--r--) — 그룹과 기타 사용자의 쓰기 권한이 빠집니다.
-• 디렉터리: 777 - 022 = 755 (rwxr-xr-x) — 역시 그룹과 기타 사용자의 쓰기 권한만 빠집니다. [1] (https://wikidocs.net/337918), [2] (https://whitewing4139.tistory.com/73)
+• 디렉터리: 777 - 022 = 755 (rwxr-xr-x) — 역시 그룹과 기타 사용자의 쓰기 권한만 빠집니다. 
+[1] (https://wikidocs.net/337918), [2] (https://whitewing4139.tistory.com/73)
 
 4. 주의할 점(단순 뺄셈 함정)
 
-0022처럼 겹치는 비트가 없을 때는 뺄셈 결과가 같아 보이지만, 엄밀히는 비트 연산(기본권한 & ~umask)입니다. 예를 들어 umask가 033일 때 파일에서 666 - 033처럼 단순 뺄셈을 하면 엉뚱한 값이 나올 수 있으므로, "해당 비트를 끈다"는 개념으로 이해해 두는 게 안전합니다. [1] (https://wikidocs.net/337918), [2] (https://b1jou39.tistory.com/118), [3] (https://proengineer.tistory.com/241)
-참고로 Rocky Linux UMASK 기본 허가권 정리 글에서도 root(0022)와 일반 사용자(0002)의 기본 생성 권한 차이와 계산 시 주의점을 함께 다루고 있습니다. [1] (https://b1jou39.tistory.com/118)
+0022처럼 겹치는 비트가 없을 때는 뺄셈 결과가 같아 보이지만, 엄밀히는 비트 연산(기본권한 & ~umask)입니다. 
+예를 들어 umask가 033일 때 파일에서 666 - 033처럼 단순 뺄셈을 하면 엉뚱한 값이 나올 수 있으므로, 
+"해당 비트를 끈다"는 개념으로 이해해 두는 게 안전합니다. 
+[1] (https://wikidocs.net/337918), [2] (https://b1jou39.tistory.com/118), [3] (https://proengineer.tistory.com/241)
+참고로 Rocky Linux UMASK 기본 허가권 정리 글에서도 root(0022)와 일반 사용자(0002)의 기본 생성 권한 차이와 
+계산 시 주의점을 함께 다루고 있습니다. [1] (https://b1jou39.tistory.com/118)
 원하시면 umask 0027·0077 같은 실무 값의 계산 예시나, 특수 권한 비트가 섞일 때의 동작도 이어서 정리해 드릴게요.
 ```
