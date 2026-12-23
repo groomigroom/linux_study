@@ -9,8 +9,8 @@
 
 ------------
 # 강좌
-* https://www.youtube.com/watch?v=k_Y7fLhPio4&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=8
-* 부터
+* https://www.youtube.com/watch?v=k_Y7fLhPio4&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=9
+* 7 27부터
 
 # 설치
 * https://www.youtube.com/watch?v=MPD1_P1RAnY&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=3
