@@ -50,6 +50,7 @@ fish 같은 대안 셸을 추가로 쓰기도 합니다.
 $ cat /etc/shells
 /bin/sh
 /bin/bash
+# 셸들을 출력해보는거
 
 $ echo $SHELL
 /bin/bash
