@@ -10,6 +10,39 @@
 
 ------------
 
+```
+리눅스에서는 사람이 직접 명령어를 치는 대화형 셸과 시스템·자동화가 실행하는 스크립트 셸을 나누어 쓰며, 
+실무에서는 대부분 bash를 기본으로 두고 sh/dash는 호환성·속도용, ksh/csh/tcsh는 레거시나 특정 환경용으로 제한적으로 사용합니다. 
+[1] (https://whdrns2013.github.io/linux/20241124_003_types_of_shells/), [2] (https://privatealps.net/ko/blog/what-is-a-shell-in-linux)
+
+셸별 실제 사용 방식
+
+• bash: 대부분의 리눅스 배포판(예: Rocky Linux/RHEL 계열, Ubuntu/Debian 로그인 환경)에서 기본 셸로 쓰입니다.
+명령어 자동완성, 히스토리, 배열, 서버 자동화 스크립트까지 한 번에 담당합니다.
+• sh: 직접 타이핑하기보다는 이식성·호환성용 진입점(/bin/sh)으로 많이 쓰입니다. 배포판에 따라 실제 연결 대상이 
+다를 수 있는데, Debian/Ubuntu 계열처럼 가벼운 dash가 연결된 경우도 있어 bash 전용 문법을 쓰면 오류가 날 수 있습니다.
+• ksh: POSIX 계열 호환 셸로, 리눅스 신규 세팅보다는 AIX·HP-UX 같은 기업용 유닉스 환경이나 오래된 업무 스크립트를 
+유지보수할 때 주로 마주칩니다.
+• csh / tcsh: C 문법과 닮은 계열이라 과거 연구실이나 BSD 계열에서 쓰였지만, 리눅스에서는 스크립트 작성용으로 피하는 
+편이고 기존 계정이나 레거시 도구 환경을 맞출 때만 씁니다. 
+[1] (https://whdrns2013.github.io/linux/20241124_003_types_of_shells/), [2] (https://privatealps.net/ko/blog/what-is-a-shell-in-linux)
+
+한눈에 보는 선택 기준
+
+1. 새로 스크립트를 짤 때: #!/bin/bash를 명시하거나, 여러 유닉스/리눅스 환경에 올려야 하면 POSIX 호환 
+범위만 써서 #!/bin/sh로 맞춥니다.
+2. 터미널 작업 편의가 더 중요할 때: 기본 bash로 시작하되, 플러그인·테마·자동완성 취향에 따라 zsh나 
+fish 같은 대안 셸을 추가로 쓰기도 합니다.
+3. 계정 셸을 바꿀 때: /etc/shells에 등록된 경로인지 확인한 뒤 chsh -s /bin/bash처럼 변경합니다.
+[1] (https://whdrns2013.github.io/linux/20241124_003_types_of_shells/), [2] (https://privatealps.net/ko/blog/what-is-a-shell-in-linux)
+자세한 비교나 배포판별 차이는 리눅스 셸 종류 완벽 정리에서도 확인할 수 있습니다. 
+[1] (https://privatealps.net/ko/blog/what-is-a-shell-in-linux)
+현재 실습 중인 배포판과 목적을 알려주시면:
+• 스크립트 호환성에 맞춘 셰뱅(#!) 작성 기준
+• 로그인 셸 변경 시 주의할 설정 파일(.bashrc, .bash_profile 등)
+
+```
+
 # 셸 확인 및 변경
 * 로그인 셸 확인
 
