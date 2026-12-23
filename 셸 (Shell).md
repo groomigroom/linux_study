@@ -997,7 +997,7 @@ himBH
 # 내용 분석한거 끝
 # 내용 분석한거 끝
 
-# #####################################현재 정리중인거 1-2###############################################
+
 ```
 $ cat /etc/bashrc
 # /etc/bashrc
@@ -1057,8 +1057,215 @@ if ! shopt -q login_shell ; then # We're not a login shell
 		esac
 	}
 
+	# By default, we want umask to get set. This sets it for non-login shell.
+	# Current threshold for system reserved uid/gids is 200
+	# You could check uidgid reservation validity in
+	# /usr/share/doc/setup-*/uidgid file
+	if [ $UID -gt 199 ] && [ "`/usr/bin/id -gn`" = "`/usr/bin/id -un`" ]; then
+		umask 002
+	else
+		umask 022
+	fi
+
+	SHELL=/bin/bash
+	# Only display echoes from profile.d scripts if we are no login shell
+	# and interactive - otherwise just process them to set envvars
+	for i in /etc/profile.d/*.sh; do
+		if [ -r "$i" ]; then
+			if [ "$PS1" ]; then
+				. "$i"
+		else
+			umask 022
+		fi
+
+		SHELL=/bin/bash
+		# Only display echos from profile.d scripts if we are no login shell
+		# and interactive - otherwise just process them to set envvars
+		for i in /etc/profile.d/*.sh; do
+			if [ -r "$i" ]; then
+				if [ "$PS1" ]; then
+					. "$i"
+				else
+					. "$i" >/dev/null
+				fi
+			fi
+		done
+		
+		unset i
+		unset -f pathmunge
+	fi
+fi
+# vim:ts=4:sw=4
+
+위 rocky linux 출력 내용들을 하나하나 자세히 해석해줘
+
 ```
 
+# 위 내용 분석용
+# 위 내용 분석용
+# 위 내용 분석용
+```
+제시하신 출력 내용은 Rocky Linux(RHEL 계열)의 전역 Bash 셸 설정 파일인 /etc/bashrc의 전체 코드입니다. 모든 사용자가 비로그인 셸(Non-login shell)이나 대화형 셸(Interactive shell)을 실행할 때 공통으로 적용되는 프롬프트(PS1), 히스토리, 기본 권한(umask), 경로 설정 등의 규칙을 정의합니다.
+
+1. 파일 개요 및 주의사항 (주석 영역)
+
+bash
+# /etc/bashrc
+# System wide functions and aliases
+# Environment stuff goes in /etc/profile
+# It's NOT a good idea to change this file unless you know what you
+# are doing. It's much better to create a custom.sh shell script in
+# /etc/profile.d/ to make custom changes to your environment, as this
+# will prevent the need for merging in future updates
+코드를 사용할 때는 주의가 필요합니다.
+• 역할: 시스템 전체 사용자에게 적용되는 함수(functions)와 별칭(aliases)을 정의하는 파일입니다. (환경 변수 설정은 주로 /etc/profile에 작성합니다.)
+• 수정 권고: 이 파일을 직접 수정하지 말고 /etc/profile.d/ 디렉터리 아래에 custom.sh 같은 별도 스크립트 파일을 만들어 설정을 추가할 것을 권장합니다. 패키지 업데이트 시 설정 파일이 충돌하거나 덮어씌워지는 문제를 막기 위함입니다.
+
+2. 중복 실행 방지 (Double-sourcing Prevention)
+
+bash
+# Prevent doublesourcing
+if [ -z "$BASHRCSOURCED" ]; then
+  BASHRCSOURCED="Y"
+코드를 사용할 때는 주의가 필요합니다.
+• if [ -z "$BASHRCSOURCED" ]; then: BASHRCSOURCED 변수의 문자열 길이가 0(비어 있음)인지 확인합니다.
+• BASHRCSOURCED="Y": 비어 있다면 "Y" 값을 할당하여 이 파일이 이미 한 번 로드되었음을 표시합니다. 여러 설정 파일이 서로를 호출하면서 /etc/bashrc가 중복 실행되는 것을 방지합니다.
+
+3. 대화형 셸(Interactive Shell) 전용 설정
+
+bash
+  # are we an interactive shell?
+  if [ "$PS1" ]; then
+코드를 사용할 때는 주의가 필요합니다.
+• if [ "$PS1" ]; then: $PS1 변수(터미널 프롬프트 문자열)가 설정되어 있는지 확인합니다. 프롬프트가 있다는 것은 사용자가 직접 명령어를 입력하는 대화형 셸이라는 뜻입니다. (백그라운드 스크립트 실행 등은 비대화형 셸입니다.)
+
+① 터미널 제목(Title) 자동 변경 (PROMPT_COMMAND)
+
+bash
+    if [ -z "$PROMPT_COMMAN" ]; then
+      case $TERM in
+      xterm*|vte*)
+        if [ -e /etc/sysconfig/bash-prompt-xterm ]; then
+            PROMPT_COMMAND=/etc/sysconfig/bash-prompt-xterm
+        else
+            PROMPT_COMMAND='printf "\033k%s@%s:%s\033\\" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"'
+        fi
+        ;;
+      *)
+        [ -e /etc/sysconfig/bash-prompt-default ] && PROMPT_COMMAND=/etc/sysconfig/bash-prompt-default
+        ;;
+      esac
+    fi
+코드를 사용할 때는 주의가 필요합니다.
+• PROMPT_COMMAND: Bash가 새로운 프롬프트($PS1)를 화면에 띄우기 직전에 매번 자동으로 실행하는 명령어를 담는 변수입니다. (참고: 출력물 상단 조건문의 $PROMPT_COMMAN은 오타가 섞여 복사되었거나 일부 버전에 존재하는 변수명 확인 구문입니다.)
+• case $TERM in xterm*|vte*): 현재 터미널 종류($TERM)가 xterm이나 vte(GNOME 터미널 등) 계열인지 확인합니다.
+• printf "\033k...": 별도의 설정 파일(/etc/sysconfig/bash-prompt-xterm)이 없으면 터미널 창 상단 탭 제목을 사용자명@호스트명:현재경로 형태로 실시간 업데이트합니다.
+	• ${HOSTNAME%%.*}: 전체 도메인 이름에서 첫 번째 점(.) 이후를 잘라내어 짧은 호스트명만 추출합니다.
+	• ${PWD/#$HOME/\~}: 현재 경로($PWD)에서 사용자 홈 디렉터리 경로($HOME)를 ~ 기호로 치환합니다.
+
+② 명령어 히스토리 및 창 크기 동기화
+
+bash
+    # Turn on parallel history
+    shopt -s histappend
+    history -a
+    # Turn on checkwinsize
+    shopt -s checkwinsize
+코드를 사용할 때는 주의가 필요합니다.
+• shopt -s histappend: 터미널을 여러 개 동시에 띄워 놓고 종료할 때, 히스토리 파일(~/.bash_history)을 덮어쓰지 않고 기존 내용 뒤에 **이어서 추가(append)**하도록 설정합니다.
+• history -a: 현재 세션에서 입력한 명령어 내역을 즉시 히스토리 파일에 기록합니다.
+• shopt -s checkwinsize: 명령어가 끝날 때마다 터미널 창 크기를 확인하여 LINES와 COLUMNS 변수를 자동 갱신합니다. 창 크기를 조절했을 때 텍스트 줄바꿈이 깨지는 것을 방지합니다.
+
+③ 기본 프롬프트 모양 지정 (PS1)
+
+bash
+    [ "$PS1" = "\\s-\\v\\\$ " ] && PS1="[\u@\h \W]\\$ "
+코드를 사용할 때는 주의가 필요합니다.
+• 프롬프트가 Bash의 날것 그대로인 기본값(bash-5.1$  형태)으로 되어 있다면, 우리가 흔히 보는 [root@rocky ~]#  또는 [user@rocky ~]$  형태로 바꿉니다.
+	• \u: 현재 사용자 이름
+	• \h: 호스트 이름
+	• \W: 현재 작업 디렉터리의 마지막 폴더 이름 (홈 디렉터리면 ~)
+	• \$: root 사용자면 #, 일반 사용자면 $ 표시
+
+4. 비로그인 셸(Non-login Shell) 전용 설정
+
+로그인 화면을 거치지 않고 GUI 환경에서 터미널 앱을 새로 열거나 bash 명령어로 하위 셸을 실행할 때 적용되는 구간입니다.
+bash
+  if ! shopt -q login_shell ; then # We're not a login shell
+코드를 사용할 때는 주의가 필요합니다.
+• if ! shopt -q login_shell: 현재 셸이 로그인 셸이 **아닌 경우(!)**에만 아래 블록을 실행합니다. (로그인 셸이라면 이미 /etc/profile에서 아래 작업을 처리했기 때문입니다.)
+
+① pathmunge 함수 임시 정의
+
+bash
+    pathmunge () {
+        case ":${PATH}:" in
+            *:"$1":*)
+                ;;
+            *)
+                if [ "$2" = "after" ] ; then
+                    PATH=$PATH:$1
+                else
+                    PATH=$1:$PATH
+                fi
+        esac
+    }
+코드를 사용할 때는 주의가 필요합니다.
+• pathmunge: 환경 변수 $PATH에 새로운 실행 경로를 중복 없이 깔끔하게 추가하기 위한 도우미 함수입니다.
+• 이미 $PATH에 포함된 경로(*:"$1":*)라면 아무것도 하지 않고 건너뜁니다.
+• 없는 경로라면 두 번째 인자가 "after"일 때 맨 뒤에 붙이고, 그 외에는 맨 앞에 추가합니다.
+
+② 기본 파일 생성 권한(umask) 설정
+
+bash
+    if [ $UID -gt 199 ] && [ "`/usr/bin/id -gn`" = "`/usr/bin/id -un`" ]; then
+       umask 002
+    else
+       umask 022
+    fi
+코드를 사용할 때는 주의가 필요합니다.
+• 새 파일이나 디렉터리를 만들 때 적용될 기본 권한 마스크(umask)를 결정합니다.
+• [ $UID -gt 199 ]: 사용자 ID가 200 이상(일반 사용자 계정)이고,
+• [ "/usr/bin/id -gn" = "/usr/bin/id -un" ]: 사용자의 기본 그룹 이름(id -gn)과 사용자 이름(id -un)이 같다면(User Private Group 정책),
+	• umask 002: 같은 그룹 사용자에게도 쓰기 권한을 허용합니다. (파일 664, 디렉터리 775)
+• 그 외의 경우(root 계정이나 시스템 계정 등):
+	• umask 022: 본인만 쓰기 권한을 갖고 다른 사용자는 읽기/실행만 가능하도록 제한합니다. (파일 644, 디렉터리 755)
+
+③ /etc/profile.d/ 내 스크립트 일괄 실행 및 정리
+
+bash
+    SHELL=/bin/bash
+    # Only display echoes from profile.d scripts if we are no login shell
+    # and interactive - otherwise just process them to set envvars
+    for i in /etc/profile.d/*.sh; do
+        if [ -r "$i" ]; then
+            if [ "$PS1" ]; then
+                . "$i"
+            else
+                . "$i" >/dev/null
+            fi
+        fi
+    done
+
+    unset i
+    unset -f pathmunge
+  fi
+fi
+# vim:ts=4:sw=4
+코드를 사용할 때는 주의가 필요합니다.
+• (참고: 질문하신 출력물 중간에 umask 022부터 if [ "$PS1" ]; then . "$i"까지 일부 줄이 터미널 복사 과정에서 중복 출력되어 있습니다.)
+• for i in /etc/profile.d/*.sh; do: /etc/profile.d/ 폴더 안에 있는 모든 .sh 확장자 스크립트를 하나씩 순회합니다.
+• if [ -r "$i" ]; then: 해당 파일에 읽기(-r) 권한이 있는지 확인합니다.
+• if [ "$PS1" ]; then . "$i" else . "$i" >/dev/null:
+	• 대화형 셸($PS1 존재)이면 . "$i" (source와 동일)로 스크립트를 실행하면서 화면 출력(echo)을 그대로 보여줍니다.
+	• 비대화형 셸이면 화면 출력이 불필요하므로 >/dev/null로 버리고 환경 변수만 적용합니다.
+• unset i / unset -f pathmunge: 반복문에 사용한 임시 변수 i와 임시 함수 pathmunge를 메모리에서 삭제하여 깔끔하게 마무리합니다.
+• # vim:ts=4:sw=4: Vim 편집기에서 이 파일을 열 때 탭 간격(ts)과 들여쓰기 너비(sw)를 4칸으로 맞추라는 모델라인(Modeline) 주석입니다.
+특정 설정(예: 프롬프트 색상/모양 변경, umask 권한 변경, 또는 /etc/profile과의 실행 순서 차이)을 직접 커스터마이징하고 싶으시다면 알려주세요. 목적에 맞는 안전한 설정 스크립트 예시를 작성해 드릴 수 있습니다.
+```
+# 내용 분석 끝
+# 내용 분석 끝
+# 내용 분석 끝
 
 # bash shell의 주요 기능
 * history 기능
