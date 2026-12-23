@@ -10,7 +10,7 @@
 ------------
 # 강좌
 * https://www.youtube.com/watch?v=Cxo1OjvpQ10&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=7
-* 5분 54부터
+* 14 8부터
 
 # 설치
 * https://www.youtube.com/watch?v=MPD1_P1RAnY&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=3
