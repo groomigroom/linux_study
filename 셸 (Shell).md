@@ -997,6 +997,68 @@ himBH
 # 내용 분석한거 끝
 # 내용 분석한거 끝
 
+# #####################################현재 정리중인거 1-2###############################################
+```
+$ cat /etc/bashrc
+# /etc/bashrc
+
+# System wide functions and aliases
+# Environment stuff goes in /etc/profile
+
+# It's NOT a good idea to change this file unless you know what you
+# are doing. It's much better to create a custom.sh shell script in
+# /etc/profile.d/ to make custom changes to your environment, as this
+# will prevent the need for merging in future updates
+# Prevent doublesourcing
+if [ -z "$BASHRCSOURCED" ]; then
+	BASHRCSOURCED="Y"
+	
+	# are we an interactive shell?
+if [ "$PS1" ]; then
+	if [ -z "$PROMPT_COMMAN" ]; then
+		case $TERM in
+		xterm*|vte*)
+			if [ -e /etc/sysconfig/bash-prompt-xterm ]; then
+				PROMPT_COMMAND=/etc/sysconfig/bash-prompt-xterm
+			else
+				PROMPT_COMMAND='printf "\033k%s@%s:%s\033\\" "${USER}" "${HOSTNAME%%.*}" "${PWD/#$HOME/\~}"'
+			fi
+			;;
+			*)
+			[ -e /etc/sysconfig/bash-prompt-default ] && PROMPT_COMMAND=/etc/sysconfig/bash-prompt-default
+			;;
+			esac
+	fi
+	# Turn on parallel history
+	shopt -s histappend
+	history -a
+	# Turn on checkwinsize
+	shopt -s checkwinsize
+	[ "$PS1" = "\\s-\\v\\\$ " ] && PS1="[\u@\h \W]\\$ "
+	# You might want to have e.g. tty in prompt (e.g. more virtual machines)
+	# and console windows
+	# If you want to do so, just add e.g.
+	# if [ "$PS1" ]; then
+	# 	PS1="[\u@\h:\l \W]\\$ "
+	# fi
+	# to your custom modification shell script in /etc/profile.d/ directory
+fi
+if ! shopt -q login_shell ; then # We're not a login shell
+	# Need to redefine pathmunge, it gets undefined at the end of /etc/profile
+	pathmunge () {
+		case ":${PATH}:" in
+			*:"$1":*)
+		*)
+			if [ "$2" = "after" ]; then
+				PATH=$PATH:$1
+			else
+				PATH=$1:$PATH
+			fi
+		esac
+	}
+
+```
+
 
 # bash shell의 주요 기능
 * history 기능
