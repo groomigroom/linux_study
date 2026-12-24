@@ -10,7 +10,7 @@
 ------------
 # 강좌
 * https://www.youtube.com/watch?v=f8OUs1twSEc&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=10
-* 부터
+* 이건 집에서 보기
 
 # 설치
 * https://www.youtube.com/watch?v=MPD1_P1RAnY&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=3
