@@ -11,6 +11,7 @@
 # 강좌
 * https://www.youtube.com/watch?v=f8OUs1twSEc&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=10
 * https://www.youtube.com/watch?v=GwWUUQTUzrs&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=11
+* https://www.youtube.com/watch?v=h_TN10E53D0&list=PL6i7rGeEmTvouV81BQIs1FAa9pYKky5nY&index=12
 * 이건 집에서 보기
 
 # 설치
