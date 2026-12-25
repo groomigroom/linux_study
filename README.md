@@ -1,6 +1,6 @@
 # linux_study
 
-* 
+* Reallinux 폴더의 내용들은 리얼리눅스 웹사이트를 보고 실습해 본 내용입니다.
 
 * 실습 사이트
 * https://webterm.app/en/free-play
