@@ -1,4 +1,6 @@
-터미널에서 ssh 명령어는 다른 컴퓨터(원격 서버, VM, 클라우드 인스턴스 등)에 암호화된 통로로 접속해 명령을 실행하는 클라이언트 명령어입니다. SSH(Secure Shell) 프로토콜을 사용하며, 보통 TCP 22번 포트로 연결합니다. [1] (https://daleseo.com/ssh/), [2] (https://wiki.snubayes.org/server/linux/ssh), [3] (https://wikidocs.net/355826), [4] (https://www.gpters.org/news/post/meaning-ssh-remote-access)
+터미널에서 ssh 명령어는 다른 컴퓨터(원격 서버, VM, 클라우드 인스턴스 등)에 암호화된
+통로로 접속해 명령을 실행하는 클라이언트 명령어입니다. SSH(Secure Shell) 프로토콜을 사용하며,
+보통 TCP 22번 포트로 연결합니다. [1] (https://daleseo.com/ssh/), [2] (https://wiki.snubayes.org/server/linux/ssh), [3] (https://wikidocs.net/355826), [4] (https://www.gpters.org/news/post/meaning-ssh-remote-access)
 터미널이 '명령을 입력하는 창'이라면, ssh는 그 창을 타고 내 앞에 없는 컴퓨터의 셸(shell)에 들어가 작업하게 해 주는 연결 도구입니다. 자세한 원리는 SSH란 무엇인가: 원격 접속과 공개 키 인증의 원리에서 확인할 수 있습니다. [1] (https://wiki.snubayes.org/server/linux/ssh), [2] (https://daleseo.com/ssh/), [3] (https://www.gpters.org/news/post/meaning-ssh-remote-access)
 
 기본 사용법
