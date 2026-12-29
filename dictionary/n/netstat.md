@@ -39,3 +39,18 @@ netstat은 오래된 net-tools 패키지에 속해 있어 최신 배포판에서
 [1] (https://ko.wikipedia.org/wiki/Netstat), [2] (https://cafe24.zendesk.com/hc/ko/articles/9801441063449-LINUX-netstat-%EB%AA%85%EB%A0%B9%EC%96%B4-%EC%83%81%EC%84%B8-%EC%84%A4%EB%AA%85), [3] (https://becomekw.tistory.com/entry/Linux-%EB%A6%AC%EB%88%85%EC%8A%A4-netstat-%EB%AA%85%EB%A0%B9%EC%96%B4-%EC%82%AC%EC%9A%A9%EB%B2%95-%EC%A0%95%EB%A6%AC-%EB%B0%8F-%EC%9E%90%EC%A3%BC-%EC%93%B0%EC%9D%B4%EB%8A%94-%EC%98%B5%EC%85%98-%EC%A0%95%EB%A6%AC)
 확인하려는 목적(예: 특정 포트 충돌 점검, 외부 접속 여부 확인, command not found 해결)이나 배포판을 알려주시면 바로 쓸 수 있는 실행 명령어와 해석을 정리해 드릴게요.
 ```
+-------------
+-------------
+-------------
+# 예시 1
+```
+sudo netstat -tplan | grep 80
+```
+#### 🔍 80번 포트 점유 상태 확인
+`netstat` 명령으로 어떤 프로세스가 80번 포트를 사용하고 있는지 확인합니다.
+
+- **`sudo`**: 모든 네트워크 정보를 보기 위해 관리자 권한 사용
+- **`netstat -tplan`**: TCP 포트(-t), 리스닝 상태(-l), 프로그램 이름(-p), 숫자 주소(-n) 표시
+- **`| grep 80`**: 출력 결과에서 '80'이 포함된 줄만 필터링
+
+> 💡 출력 결과에서 `nginx`가 80번 포트를 사용(LISTEN)하고 있음을 확인할 수 있습니다.
